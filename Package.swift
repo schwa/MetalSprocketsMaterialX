@@ -21,7 +21,7 @@ let package = Package(
         .executable(name: "mtlx", targets: ["mtlx"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/schwa/MetalSprockets", .upToNextMinor(from: "0.3.10")),
+        .package(url: "https://github.com/schwa/MetalSprockets", .upToNextMinor(from: "0.4.1")),
         .package(url: "https://github.com/schwa/MetalCompilerPlugin", .upToNextMinor(from: "0.4.1")),
         .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.8.2"),
         .package(url: "https://github.com/schwa/GoldenImage", .upToNextMinor(from: "0.1.7")),

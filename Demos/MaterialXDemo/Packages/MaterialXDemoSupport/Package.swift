@@ -10,7 +10,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../../../.."),
-        .package(url: "https://github.com/schwa/MetalSprockets", .upToNextMinor(from: "0.3.10")),
+        .package(url: "https://github.com/schwa/MetalSprockets", .upToNextMinor(from: "0.4.1")),
     ],
     targets: [
         .target(

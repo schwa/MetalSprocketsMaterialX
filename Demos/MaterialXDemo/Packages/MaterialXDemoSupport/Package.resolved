@@ -1,5 +1,5 @@
 {
-  "originHash" : "de8434637d0cd15a4614bea4476f7d2924fa9411708a6ffd04ba94df791b1a41",
+  "originHash" : "a2cbcc282f83c70308402cd13ee0e3dd464e9755cc6ff28358e74205edce5f14",
   "pins" : [
     {
       "identity" : "metalcompilerplugin",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/schwa/MetalSprockets",
       "state" : {
-        "revision" : "bbe37b1f3cae3092294830111deda45439cf6cd6",
-        "version" : "0.3.10"
+        "revision" : "58d163a47f61720ee07b6ad6430364894400da81",
+        "version" : "0.4.1"
       }
     },
     {

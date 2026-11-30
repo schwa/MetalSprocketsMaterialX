@@ -1,5 +1,5 @@
 {
-  "originHash" : "b6b2abcbcf422f180836d64fbba278ad93e5c93b9c9cd1c5176b10ba39bfb6f1",
+  "originHash" : "b8cecca69bbc7b7870362331764c2cc57bd8c9e6928aad88e06f8169c9decf90",
   "pins" : [
     {
       "identity" : "goldenimage",
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/schwa/MetalSprockets",
       "state" : {
-        "revision" : "bbe37b1f3cae3092294830111deda45439cf6cd6",
-        "version" : "0.3.10"
+        "revision" : "58d163a47f61720ee07b6ad6430364894400da81",
+        "version" : "0.4.1"
       }
     },
     {
