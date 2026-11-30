@@ -137,7 +137,7 @@ struct StitchingPerformanceTests {
                 let tableDescriptor = MTLVisibleFunctionTableDescriptor()
                 tableDescriptor.functionCount = 1
                 let table = try #require(pipeline.makeVisibleFunctionTable(descriptor: tableDescriptor))
-                table.setFunction(try #require(pipeline.functionHandle(function: binary)), index: 0)
+                table.setFunction(pipeline.functionHandle(function: binary), index: 0)
                 return (pipeline, table)
             }
             let handLibrary = try device.makeLibrary(source: Self.handWritten(body), options: nil)

@@ -38,7 +38,7 @@ struct UnlitSurfaceTests {
         let buffer = try #require(device.makeBuffer(bytes: Self.quad, length: MemoryLayout<Float>.stride * Self.quad.count))
         let uniforms = MXUnlitUniforms(model: matrix_identity_float4x4)
         let content = try RenderPass {
-            try MaterialXUnlitSurface(graph: graph, uniforms: uniforms) {
+            MaterialXUnlitSurface(graph: graph, uniforms: uniforms) {
                 Draw { $0.drawPrimitives(primitiveType: .triangleStrip, vertexStart: 0, vertexCount: 4) }
                     .vertexBuffer(buffer, index: 0)
             }
