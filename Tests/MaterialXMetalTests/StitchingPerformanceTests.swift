@@ -5,7 +5,7 @@ import Testing
 
 /// #28: stitch cost, pipeline link cost and GPU time of stitched graphs, against the same math written by hand.
 /// Prints a table; run with `MX_STITCHING_TIMINGS=1`.
-@Suite(.serialized, .enabled(if: ProcessInfo.processInfo.environment["MX_STITCHING_TIMINGS"] != nil))
+@Suite(.serialized, .requiresGPU, .enabled(if: ProcessInfo.processInfo.environment["MX_STITCHING_TIMINGS"] != nil))
 struct StitchingPerformanceTests {
     static let threadCount = 1 << 20
 

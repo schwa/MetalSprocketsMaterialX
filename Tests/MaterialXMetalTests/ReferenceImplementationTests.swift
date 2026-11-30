@@ -7,7 +7,7 @@ import Testing
 ///
 /// References are the `sourcecode` expressions in MaterialX's `stdlib_genglsl_impl.mtlx` (vendored test resource;
 /// genmsl reuses them). Each is compiled into a Metal kernel and compared with the stitched node for fixed inputs.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ReferenceImplementationTests {
     struct Case {
         var nodeDef: NodeDef

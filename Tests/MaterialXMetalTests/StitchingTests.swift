@@ -3,7 +3,7 @@ import Metal
 import MetalSprocketsMaterialX
 import Testing
 
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct StitchingTests {
     static let document = """
     <?xml version="1.0"?>

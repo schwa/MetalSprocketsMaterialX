@@ -12,7 +12,7 @@ import UniformTypeIdentifiers
 /// #47: rendered materials compared with golden images (GoldenImage), as #47-Q1 chose: one flat unlit quad per test
 /// material, drawn with MaterialXUnlitSurface. Record new or changed images with `MX_RECORD_GOLDEN=1`.
 @MainActor
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct GoldenImageTests {
     static let psnrThreshold = 40.0
     static let goldenDirectory = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Resources/Golden Images")

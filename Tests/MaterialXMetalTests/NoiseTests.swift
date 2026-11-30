@@ -50,7 +50,7 @@ enum ReferenceNoise {
 }
 
 /// #67: Perlin, fractal and cell noise.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct NoiseTests {
     static let samples: [SIMD2<Float>] = [[0.3, 0.7], [1.25, -2.5], [10.1, 3.9], [-0.75, -0.2], [123.4, 56.7]]
 
@@ -102,7 +102,7 @@ struct NoiseTests {
 }
 
 /// #70: random nodes are deterministic per input and seed and stay in range.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct RandomNodeTests {
     func evaluate(_ node: String, type: String) throws -> SIMD4<Float> {
         try #require(try NoiseTests().evaluate(node, type: type, at: [.zero]).first)
@@ -173,7 +173,7 @@ extension ReferenceNoise {
 }
 
 /// #68: Worley and unified noise.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct WorleyNoiseTests {
     @Test func worleyDistancesMatchTheReference() throws {
         let values = try NoiseTests().evaluate("<worleynoise2d name=\"n\" type=\"vector2\"><input name=\"jitter\" type=\"float\" value=\"0.8\" /></worleynoise2d>", type: "vector2")

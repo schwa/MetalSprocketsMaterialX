@@ -4,7 +4,7 @@ import MetalSprocketsMaterialX
 import Testing
 
 /// #14: adjustment and compositing nodes.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct AdjustmentAndCompositingTests {
     func stitch(_ body: String, type: String, device: MTLDevice) throws -> StitchedGraph {
         let xml = "<materialx version=\"1.39\"><nodegraph name=\"g\">\(body)<output name=\"out\" type=\"\(type)\" nodename=\"n\" /></nodegraph></materialx>"

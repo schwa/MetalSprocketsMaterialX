@@ -5,7 +5,7 @@ import simd
 import Testing
 
 /// #12: channel and conversion nodes.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ChannelNodeTests {
     static let channelCategories: Set<String> = ["extract", "combine2", "combine3", "combine4", "convert", "separate2", "separate3", "separate4"]
 
@@ -63,7 +63,7 @@ struct ChannelNodeTests {
 }
 
 /// #26: shader inputs connected to nodegraph outputs or to document-level nodes can be stitched.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ShaderInputStitchingTests {
     static let source = """
     <materialx version="1.39">
@@ -111,7 +111,7 @@ struct ShaderInputStitchingTests {
 }
 
 /// #19: nodes without a Metal function are expanded from their functional nodegraph.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct FunctionalNodeGraphTests {
     static let source = """
     <materialx version="1.39">
@@ -156,7 +156,7 @@ struct FunctionalNodeGraphTests {
 }
 
 /// #25: multi-output nodes, output= references and choosing a nodegraph output.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct MultiOutputTests {
     static let source = """
     <materialx version="1.39">
@@ -213,7 +213,7 @@ struct MultiOutputTests {
 }
 
 /// #17: texcoord index 1 must not silently read UV set 0.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct TexcoordIndexTests {
     func uv(index: Int) throws -> SIMD4<Float> {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -238,7 +238,7 @@ struct TexcoordIndexTests {
 }
 
 /// #27: graphs with the same topology share one stitched library; constants stay per graph.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct StitchCacheTests {
     func graph(_ color: String) -> String {
         """
@@ -267,7 +267,7 @@ struct StitchCacheTests {
 }
 
 /// #13: conditional and logical nodes.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ConditionalNodeTests {
     @Test func everyNonMatrixConditionalNodeDefHasAMetalFunction() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -313,7 +313,7 @@ struct ConditionalNodeTests {
 }
 
 /// #40: cmlib colorspace transforms stitch through their nodegraphs.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ColorManagementTests {
     func transform(_ category: String, _ color: String) throws -> SIMD4<Float> {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -347,7 +347,7 @@ struct ColorManagementTests {
 }
 
 /// #5: colorspace and unit attributes on values are applied.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ColorSpaceAndUnitTests {
     func evaluate(_ xml: String, configure: (inout GraphStitcher) -> Void = { _ in }) throws -> SIMD4<Float> {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -402,7 +402,7 @@ struct ColorSpaceAndUnitTests {
 
 /// Found while measuring #28: resolving a node recursed once per upstream node, so a chain of ~40 nodes overflowed
 /// the 512 KB stack of a Swift Testing (or any secondary) thread and crashed.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct DeepGraphTests {
     @Test func longChainStitches() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -437,7 +437,7 @@ struct DeepGraphTests {
 }
 
 /// #24: typed parameter setters, checked against the parameter's type.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ParameterSetterTests {
     @Test func setByNameWithTypeChecks() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -456,7 +456,7 @@ struct ParameterSetterTests {
 }
 
 /// #29: the stitching graph can be dumped for debugging.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct GraphDescriptionTests {
     @Test func descriptionNamesFunctionsAndNodes() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -472,7 +472,7 @@ struct GraphDescriptionTests {
 }
 
 /// #44: parameter values survive re-stitching a reloaded document.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct CarryParametersTests {
     @Test func editedValuesCarryOver() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -489,7 +489,7 @@ struct CarryParametersTests {
 }
 
 /// #58: a graph's compiled shape can be inspected without stitching or running it.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct GraphPlanTests {
     @Test func planShowsCallsWiringAndParameters() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -525,7 +525,7 @@ struct GraphPlanTests {
 }
 
 /// #61: StitchedGraph.evaluate(at:) is the one way to run a graph on the GPU.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct EvaluateTests {
     @Test func evaluatesEachTexcoordAndWidensBooleans() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -546,7 +546,7 @@ struct EvaluateTests {
 }
 
 /// #22: graphs take an MXShadingContext; Swift and Metal agree on its layout.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ShadingContextTests {
     @Test func contextFieldsReachTheGraph() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -576,7 +576,7 @@ struct ShadingContextTests {
 }
 
 /// #16: geometric nodes read the shading context.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct GeometryNodeTests {
     func evaluate(_ body: String, type: String, context: MXShadingContext) throws -> SIMD4<Float> {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -625,7 +625,7 @@ struct GeometryNodeTests {
 }
 
 /// #23: textures reach stitched graphs through the MXTexture argument buffer.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct TextureTableTests {
     static let source = """
     <materialx version="1.39">
@@ -672,7 +672,7 @@ struct TextureTableTests {
 }
 
 /// #18: image nodes read a texture slot per file; tiledimage goes through its nodegraph.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ImageNodeTests {
     static let source = """
     <materialx version="1.39" fileprefix="textures/">
@@ -732,7 +732,7 @@ struct ImageNodeTests {
 }
 
 /// Found with #18: a shader input reading one output of a document-level multi-output node lost its `output=`.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct DocumentLevelMultiOutputTests {
     @Test func shaderInputKeepsOutputName() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -751,7 +751,7 @@ struct DocumentLevelMultiOutputTests {
 }
 
 /// #34: a surface shader compiles to one function filling MXSurfaceInputs.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct SurfaceStitchingTests {
     static let source = """
     <materialx version="1.39">
@@ -804,7 +804,7 @@ struct SurfaceStitchingTests {
 }
 
 /// #36: standard_surface and open_pbr_surface go through MaterialX's translation graphs to MXSurfaceInputs.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct SurfaceTranslationTests {
     func surface(_ xml: String, shader: String) throws -> MXSurfaceInputs {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -897,7 +897,7 @@ struct SurfaceTranslationTests {
 }
 
 /// #30: opt-in constant folding evaluates constant-only subgraphs once.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ConstantFoldingTests {
     static let source = """
     <materialx version="1.39"><nodegraph name="g">
@@ -943,7 +943,7 @@ struct ConstantFoldingTests {
 }
 
 /// #59: ParameterLayout and the Metal parameter readers agree for every type.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct ParameterLayoutTests {
     func evaluateConstant(_ type: String, _ value: String, wrap: String = "") throws -> SIMD4<Float> {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -1003,7 +1003,7 @@ struct ParameterLayoutTests {
 }
 
 /// #46: RealityKit documents, with Apple's nodedefs loaded from the system ShaderGraph framework (skipped without it).
-@Suite(.serialized, .enabled(if: FileManager.default.fileExists(atPath: StandardLibrary.appleShaderGraphURL.path), "Apple's ShaderGraph framework is not installed"))
+@Suite(.serialized, .requiresGPU, .enabled(if: FileManager.default.fileExists(atPath: StandardLibrary.appleShaderGraphURL.path), "Apple's ShaderGraph framework is not installed"))
 struct RealityKitNodeTests {
     static let library = Result { try StandardLibrary.shared.addingAppleShaderGraphNodes() }
 
@@ -1053,7 +1053,7 @@ struct RealityKitNodeTests {
 }
 
 /// #39: surface_unlit draws through MaterialXUnlitSurface; the NPR nodes stitch.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct UnlitAndNPRTests {
     @Test func surfaceUnlitBecomesAColor4Graph() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -1110,7 +1110,7 @@ struct UnlitAndNPRTests {
 }
 
 /// #69: ramps and splits.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct RampAndSplitTests {
     func evaluate(_ node: String, type: String = "float", at texcoords: [SIMD2<Float>]) throws -> [Float] {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -1144,7 +1144,7 @@ struct RampAndSplitTests {
 }
 
 /// #64: matrix nodes, read back by transforming a vector.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct MatrixNodeTests {
     static let m33 = "<creatematrix name=\"m\" type=\"matrix33\" nodedef=\"ND_creatematrix_vector3_matrix33\"><input name=\"in1\" type=\"vector3\" value=\"2, 0, 0\" /><input name=\"in2\" type=\"vector3\" value=\"0, 3, 0\" /><input name=\"in3\" type=\"vector3\" value=\"1, 0, 4\" /></creatematrix>"
 
@@ -1228,7 +1228,7 @@ struct MatrixNodeTests {
 }
 
 /// #65: space transforms use the context's object/world matrices.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct SpaceTransformTests {
     func transform(_ category: String, from: String, to: String, value: String, context: MXShadingContext) throws -> SIMD3<Float> {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -1270,7 +1270,7 @@ struct SpaceTransformTests {
 }
 
 /// #66: UV rotation/placement, normal maps, and tangent-space surface normals.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct TexcoordAndNormalMapTests {
     func evaluate(_ body: String, type: String, context: MXShadingContext = MXShadingContext(texcoord: .zero)) throws -> SIMD4<Float> {
         let device = try #require(MTLCreateSystemDefaultDevice())
@@ -1327,7 +1327,7 @@ struct TexcoordAndNormalMapTests {
 }
 
 /// #62: RealityKit's unlit surface draws through MaterialXUnlitSurface like surface_unlit.
-@Suite(.serialized, .enabled(if: FileManager.default.fileExists(atPath: StandardLibrary.appleShaderGraphURL.path), "Apple's ShaderGraph framework is not installed"))
+@Suite(.serialized, .requiresGPU, .enabled(if: FileManager.default.fileExists(atPath: StandardLibrary.appleShaderGraphURL.path), "Apple's ShaderGraph framework is not installed"))
 struct RealityKitUnlitTests {
     @Test func realityKitUnlitBecomesAColor4Graph() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())

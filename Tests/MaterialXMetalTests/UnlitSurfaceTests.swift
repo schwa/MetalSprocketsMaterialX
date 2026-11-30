@@ -8,7 +8,7 @@ import Testing
 
 /// #41: MaterialXUnlitSurface draws a stitched graph's color.
 @MainActor
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct UnlitSurfaceTests {
     static let source = """
     <materialx version="1.39"><nodegraph name="g">

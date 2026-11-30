@@ -41,7 +41,7 @@ struct NodeCoverageTests {
 }
 
 /// #57: coverage() and stitch() must agree, because both use the same node resolution.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct CoverageAgreesWithStitchingTests {
     @Test func everyNodeDefStitchesExactlyWhenCoverageSaysSo() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())

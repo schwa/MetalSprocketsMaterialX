@@ -5,7 +5,7 @@ import Testing
 
 /// #48: real material documents. `Resources/Corpus` holds MaterialX 1.39.4's `resources/Materials/Examples` (.mtlx
 /// only, no textures) and SceneSprockets' demo `Materials.mtlx`.
-@Suite(.serialized)
+@Suite(.serialized, .requiresGPU)
 struct CorpusTests {
     static let corpusURL = Bundle.module.url(forResource: "Corpus", withExtension: nil)
 
